@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Panel</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="#tickets" class="nav-item">
+                <i class="fas fa-tickets"></i>
+                All Tickets
+            </a>
+            <a href="#users" class="nav-item">
+                <i class="fas fa-users"></i>
+                User Management
+            </a>
+            <a href="#agents" class="nav-item">
+                <i class="fas fa-user-shield"></i>
+                Agent Management
+            </a>
+            <a href="#reports" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </a>
+            <a href="#settings" class="nav-item">
+                <i class="fas fa-cog"></i>
+                System Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Admin Dashboard</h1>
+            <p>System overview and management</p>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card large">
+                <h3>System Overview</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ tickets|length }}</span>
+                        <span class="stat-label">Total Tickets</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ users|length }}</span>
+                        <span class="stat-label">Total Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ tickets|selectattr('status', 'equalto', 'Open')|list|length }}</span>
+                        <span class="stat-label">Open Tickets</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ tickets|selectattr('priority', 'equalto', 'Critical')|list|length }}</span>
+                        <span class="stat-label">Critical Issues</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+                <div class="action-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h4>Add User</h4>
+                    <p>Create new user account</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>Manage Agents</h4>
+                    <p>Agent permissions</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h4>View Reports</h4>
+                    <p>System analytics</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-cog"></i>
+                    <h4>System Settings</h4>
+                    <p>Configure system</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

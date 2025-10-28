@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Navigation</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('user_dashboard') }}" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="{{ url_for('create_ticket') }}" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                Create Ticket
+            </a>
+            <a href="#my-tickets" class="nav-item">
+                <i class="fas fa-ticket-alt"></i>
+                My Tickets
+            </a>
+            <a href="#profile" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+            <a href="#settings" class="nav-item">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-header">
+            <h1>User Dashboard</h1>
+            <p>Welcome back, {{ session.name }}!</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon open">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|selectattr('status', 'equalto', 'Open')|list|length }}</h3>
+                    <p>Open Tickets</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon progress">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|selectattr('status', 'equalto', 'In Progress')|list|length }}</h3>
+                    <p>In Progress</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon resolved">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|selectattr('status', 'equalto', 'Resolved')|list|length }}</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|length }}</h3>
+                    <p>Total Tickets</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <a href="{{ url_for('create_ticket') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Create New Ticket
+            </a>
+            <div class="search-box">
+                <input type="text" placeholder="Search tickets..." id="searchTickets">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="tickets-section">
+            <h2>My Tickets</h2>
+            
+            <div class="tickets-table">
+                <div class="table-header">
+                    <div class="col-id">ID</div>
+                    <div class="col-title">Title</div>
+                    <div class="col-status">Status</div>
+                    <div class="col-priority">Priority</div>
+                    <div class="col-date">Created</div>
+                    <div class="col-actions">Actions</div>
+                </div>
+                
+                <div class="table-body">
+                    {% for ticket in tickets %}
+                    <div class="table-row" data-status="{{ ticket.status|lower }}">
+                        <div class="col-id">#{{ ticket.id }}</div>
+                        <div class="col-title">
+                            <div class="ticket-title">{{ ticket.title }}</div>
+                            <div class="ticket-category">{{ ticket.category }}</div>
+                        </div>
+                        <div class="col-status">
+                            <span class="status-badge {{ ticket.status|lower|replace(' ', '-') }}">
+                                {{ ticket.status }}
+                            </span>
+                        </div>
+                        <div class="col-priority">
+                            <span class="priority-badge {{ ticket.priority|lower }}">
+                                {{ ticket.priority }}
+                            </span>
+                        </div>
+                        <div class="col-date">{{ ticket.created_date }}</div>
+                        <div class="col-actions">
+                            <a href="{{ url_for('view_ticket', ticket_id=ticket.id) }}" class="btn-action view">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button btn-action edit">
+                                <i class="fas fa-edit">1</i>
+                            </button>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="table-row empty">
+                        <div class="col-empty">No tickets found. <a href="{{ url_for('create_ticket') }}">Create your first ticket!</a></div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                {% for ticket in tickets[:3] %}
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p><strong>Ticket #{{ ticket.id }}</strong> - {{ ticket.title }}</p>
+                        <span class="activity-time">Updated {{ ticket.updated_date }}</span>
+                    </div>
+                    <div class="activity-status {{ ticket.status|lower }}">
+                        {{ ticket.status }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Create Ticket - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Navigation</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('user_dashboard') }}" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="{{ url_for('create_ticket') }}" class="nav-item active">
+                <i class="fas fa-plus-circle"></i>
+                Create Ticket
+            </a>
+            <a href="#my-tickets" class="nav-item">
+                <i class="fas fa-ticket-alt"></i>
+                My Tickets
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Create New Ticket</h1>
+            <p>Submit a new support request</p>
+        </div>
+
+        <div class="form-container">
+            <form method="POST" class="ticket-form">
+                <div class="form-group">
+                    <label for="title">Ticket Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Brief description of the issue">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Technical">Technical Issue</option>
+                        <option value="Billing">Billing & Payments</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority *</label>
+                    <select id="priority" name="priority" required>
+                        <option value="">Select priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" required rows="8" placeholder="Please provide detailed information about the issue..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="attachment">Attachment</label>
+                    <input type="file" id="attachment" name="attachment">
+                    <small>Supported files: .jpg, .png, .pdf, .doc (Max: 5MB)</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Ticket
+                    </button>
+                    <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Ticket #{{ ticket.id }} - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Navigation</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('user_dashboard') }}" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="{{ url_for('create_ticket') }}" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                Create Ticket
+            </a>
+            <a href="#my-tickets" class="nav-item">
+                <i class="fas fa-ticket-alt"></i>
+                My Tickets
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="ticket-header">
+            <div class="ticket-title-section">
+                <h1>{{ ticket.title }}</h1>
+                <div class="ticket-meta">
+                    <span class="ticket-id">#{{ ticket.id }}</span>
+                    <span class="status-badge {{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span>
+                    <span class="priority-badge {{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+                    <span class="category-badge">{{ ticket.category }}</span>
+                </div>
+            </div>
+            <div class="ticket-actions">
+                <button class="btn btn-outline">
+                    <i class="fas fa-edit"></i>
+                    Edit
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-comment"></i>
+                    Add Comment
+                </button>
+            </div>
+        </div>
+
+        <div class="ticket-details">
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Created Date:</label>
+                    <span>{{ ticket.created_date }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Last Updated:</label>
+                    <span>{{ ticket.updated_date }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Submitted By:</label>
+                    <span>{{ ticket.user }}</span>
+                </div>
+                <div class="detail-item">
+                    <label>Assigned Agent:</label>
+                    <span>{{ ticket.assigned_agent or 'Unassigned' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ticket-description">
+            <h3>Description</h3>
+            <div class="description-content">
+                {{ ticket.description }}
+            </div>
+        </div>
+
+        <div class="ticket-comments">
+            <h3>Comments ({{ ticket.comments|length }})</h3>
+            
+            {% if ticket.comments %}
+            <div class="comments-list">
+                {% for comment in ticket.comments %}
+                <div class="comment">
+                    <div class="comment-header">
+                        <div class="comment-author">{{ comment.user }}</div>
+                        <div class="comment-time">{{ comment.timestamp }}</div>
+                    </div>
+                    <div class="comment-body">
+                        {{ comment.message }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-comments">
+                <i class="fas fa-comments"></i>
+                <p>No comments yet. Be the first to comment!</p>
+            </div>
+            {% endif %}
+
+            <div class="comment-form">
+                <h4>Add Comment</h4>
+                <form>
+                    <textarea placeholder="Type your comment here..." rows="4"></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Post Comment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Agent Dashboard - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Agent Panel</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('agent_dashboard') }}" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="#assigned" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                Assigned Tickets
+            </a>
+            <a href="#queue" class="nav-item">
+                <i class="fas fa-list"></i>
+                Ticket Queue
+            </a>
+            <a href="#knowledge" class="nav-item">
+                <i class="fas fa-book"></i>
+                Knowledge Base
+            </a>
+            <a href="#performance" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                Performance
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Agent Dashboard</h1>
+            <p>Support ticket management</p>
+        </div>
+
+        <div class="agent-stats">
+            <div class="stat-card">
+                <div class="stat-icon assigned">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|length }}</h3>
+                    <p>Assigned Tickets</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon urgent">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ tickets|selectattr('priority', 'equalto', 'Critical')|list|length }}</h3>
+                    <p>Critical Priority</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon response">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>2h 15m</h3>
+                    <p>Avg Response Time</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon satisfaction">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>94%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tickets-section">
+            <h2>Assigned Tickets</h2>
+            <div class="tickets-grid">
+                {% for ticket in tickets %}
+                <div class="ticket-card {{ ticket.priority|lower }}">
+                    <div class="ticket-header">
+                        <span class="ticket-id">#{{ ticket.id }}</span>
+                        <span class="ticket-status {{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span>
+                    </div>
+                    <h3 class="ticket-title">{{ ticket.title }}</h3>
+                    <p class="ticket-description">{{ ticket.description[:100] }}...</p>
+                    <div class="ticket-footer">
+                        <div class="ticket-meta">
+                            <span class="priority {{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+                            <span class="category">{{ ticket.category }}</span>
+                        </div>
+                        <a href="{{ url_for('view_ticket', ticket_id=ticket.id) }}" class="btn btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
